@@ -19,6 +19,8 @@ Standards deviations are recorded in `.standards-config.json` and printed by the
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-28
+
 ### Added
 
 - `py2to3` command: translates a tree of Python 2.4 source (a Civ4 mod's map scripts) to a Python 3 copy that
@@ -29,6 +31,12 @@ Standards deviations are recorded in `.standards-config.json` and printed by the
   (`--strict` exits 6 on any); `--dry-run`, `--file`, `--report`. The output must be outside a git work tree.
   New exit code 6, used only by `py2to3 --strict`. See docs/py2-to-py3-translation.md for the guarantees and the
   known gaps (dict iteration order, float `str`, bytes `str`).
+
+### Fixed
+
+- `test_checked_open_refuses_a_reparse_point_and_a_swapped_file` now restores `os.fstat` after its
+  monkeypatch. Without the restore the fake stat (which lacks `st_size`) leaked into `tmp_path`
+  teardown and failed the test on Python 3.14; the tested code (`remote.py`) is unchanged.
 
 ## [0.2.0] - 2026-11-17
 
@@ -158,6 +166,7 @@ Initial public release.
 - Not affiliated with Firaxis, 2K or the Caveman2Cosmos team. No game files are included.
 - Tested against the Caveman2Cosmos mod's build; the readers are not specific to it.
 
-[Unreleased]: https://github.com/mattmodene/civ4-debug-tools/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mattmodene/civ4-debug-tools/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/mattmodene/civ4-debug-tools/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mattmodene/civ4-debug-tools/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mattmodene/civ4-debug-tools/releases/tag/v0.1.0
