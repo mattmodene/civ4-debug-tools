@@ -3,7 +3,8 @@
 Exit codes: 0 success; 1 unreadable or malformed input; 2 usage error, or the
 module is not in the dump; 3 build mismatch (dump vs DLL) refused; 4 input not
 supported (OMAP PDB, non-x86 dump); 5 internal error (an unexpected exception
-type escaped; a bug to report).
+type escaped; a bug to report). ``py2to3`` uses 0, 1, 2 and 6 (``--strict`` found an
+uncertain construct); see docs/py2-to-py3-translation.md.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import struct
 import sys
 from collections.abc import Callable
 
-from . import compare, minidump, remote
+from . import compare, minidump, py2to3, remote
 from .buildcheck import build_mismatches, pdb_age_note, pdb_mismatches
 from .errors import (
     EXIT_INPUT,
@@ -801,6 +802,7 @@ def main(argv: list[str] | None = None) -> int:
     i.set_defaults(func=_cmd_info)
 
     remote.add_exec_parser(sub)
+    py2to3.add_py2to3_parser(sub)
 
     args = ap.parse_args(argv)
     if args.cmd == "compare" and len(args.dumps) < 2:

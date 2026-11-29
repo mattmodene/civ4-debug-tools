@@ -4,8 +4,10 @@
 into function names, offsets and source lines, using the PDB the mod ships, and inspect a
 running game through an opt-in Python console. LLVM's tools cannot read the old-style PDB of
 the mod this was written against, Caveman2Cosmos (see `docs/llvm-diagnosis.md`, a historical case study), so this
-reads PDBs directly. Standard library only.
-**Last Updated**: 2026-11-17
+reads PDBs directly. It also translates a mod's Python 2.4 source (map scripts) to a
+Python 3 copy that keeps Python 2 behaviour, so it can be run offline (`py2to3`, see
+[docs/py2-to-py3-translation.md](./docs/py2-to-py3-translation.md)). Standard library only.
+**Last Updated**: 2026-11-28
 **Authors**: Matt Modene ([@mattmodene](https://github.com/mattmodene))
 
 Version 0.2.0 (see [CHANGELOG.md](./CHANGELOG.md)). Released under the MIT license.
@@ -84,6 +86,7 @@ For development, `pip install -e ".[dev]"` adds `pytest` (see [Development](#dev
     civ4dbg/compare.py    ranks the PDB functions that recur in a thread's stack scan across several dumps
     civ4dbg/buildcheck.py dump-vs-DLL build comparison (TimeDateStamp, SizeOfImage)
     civ4dbg/remote.py     host side of the AgentRepl remote console (`exec` command)
+    civ4dbg/py2to3.py     Python 2.4 to Python 3 source translator that preserves Python 2 behaviour (`py2to3` command)
     ingame/AgentRepl.py   the in-game half (Python 2.4/3 subset; installed into the mod, not imported by civ4dbg)
     tests/                pytest suite; fixtures/ holds a small lld-link-built PDB
     tools/                dev.py (development commands), fuzz_inputs.py (malformed-input fuzz),
@@ -118,6 +121,10 @@ Example paths below name files in the current directory; any path works.
     # container summary
     python3 -I civ4dbg.py info --pdb CvGameCoreDLL.pdb
 
+    # translate a mod's Python 2.4 source tree to a Python 3 copy outside any repository
+    # (classic division, round, print and so on keep their Python 2 behaviour; JSON report of uncertain constructs)
+    python3 -I civ4dbg.py py2to3 /path/to/mod/PrivateMaps /path/to/py3-copy [--strict] [--dry-run]
+
 ### Options
 
 | Option | Commands | Meaning |
@@ -137,6 +144,8 @@ Example paths below name files in the current directory; any path works.
 | `--allow-build-mismatch` | `dump`, `compare` | print names even when the dump and DLL are different builds (loud warning) |
 
 ### Exit codes
+
+These are the codes of the PDB and minidump commands. `exec` has its own (see its section), and `py2to3` uses 0, 1 (a file failed or the input is missing), 2 (usage, or an output location inside a git work tree) and 6 (`--strict` and an uncertain construct); see [docs/py2-to-py3-translation.md](./docs/py2-to-py3-translation.md).
 
 | Code | Meaning |
 |---|---|

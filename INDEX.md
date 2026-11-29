@@ -1,7 +1,7 @@
 # civ4-debug-tools Index
 
 **Purpose**: Project root index for civ4-debug-tools, which turns crash addresses in a Civ4 mod's game DLL into function names and source lines. Lists direct children only.
-**Last Updated**: 2026-11-07
+**Last Updated**: 2026-11-28
 **Authors**: Matt Modene ([@mattmodene](https://github.com/mattmodene))
 
 ---
@@ -25,7 +25,7 @@
 ## Subdirectories
 
 ### [civ4dbg/](./civ4dbg/INDEX.md)
-The Python package: readers for the PDB container, PE headers and minidumps.
+The Python package: readers for the PDB container, PE headers and minidumps, and the Python 2 to 3 source translator.
 
 **View details**: See [civ4dbg/INDEX.md](./civ4dbg/INDEX.md)
 

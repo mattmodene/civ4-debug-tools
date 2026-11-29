@@ -1,7 +1,7 @@
 # Changelog
 
 **Purpose**: Notable changes to civ4-debug-tools, one section per release.
-**Last Updated**: 2026-11-17
+**Last Updated**: 2026-11-28
 **Authors**: Matt Modene ([@mattmodene](https://github.com/mattmodene))
 
 ---
@@ -18,6 +18,17 @@ fixes bump the patch number. Breaking changes are listed under "Changed" or "Rem
 Standards deviations are recorded in `.standards-config.json` and printed by the Stele validator.
 
 ## [Unreleased]
+
+### Added
+
+- `py2to3` command: translates a tree of Python 2.4 source (a Civ4 mod's map scripts) to a Python 3 copy that
+  keeps Python 2 runtime behaviour, for running real generators offline. Classic `/` becomes a helper that floors
+  for two ints, `round` follows the pre-2.7 half-away-from-zero rule, `print`/`exec`/`raise E, x`/`except E, e`/
+  backticks/`1L`/`0755`/`<>` are rewritten, and list-returning builtins and dict views keep list results.
+  Constructs that cannot be translated with certainty are reported per file and line in a JSON report
+  (`--strict` exits 6 on any); `--dry-run`, `--file`, `--report`. The output must be outside a git work tree.
+  New exit code 6, used only by `py2to3 --strict`. See docs/py2-to-py3-translation.md for the guarantees and the
+  known gaps (dict iteration order, float `str`, bytes `str`).
 
 ## [0.2.0] - 2026-11-17
 

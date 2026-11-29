@@ -1,7 +1,7 @@
 # civ4-debug-tools tests Index
 
 **Purpose**: The pytest suite for civ4dbg, with synthetic-input builders and a small committed fixture.
-**Last Updated**: 2026-11-07
+**Last Updated**: 2026-11-28
 **Authors**: Matt Modene ([@mattmodene](https://github.com/mattmodene))
 
 ---
@@ -38,6 +38,7 @@
 - **[test_pe_reader.py](./test_pe_reader.py)** - The PE reader stays inside SizeOfHeaders and rejects inconsistent headers
 - **[test_real_dump_resolution.py](./test_real_dump_resolution.py)** - Integration test against a real build's dump, PDB and DLL (local files named by `CIV4DBG_TEST_DATA` only; skips with a reason when absent)
 - **[test_real_pdb_integration.py](./test_real_pdb_integration.py)** - Optional integration test against the local PDB and DLL named by `CIV4DBG_TEST_DATA` (skips with a reason when absent)
+- **[test_py2to3.py](./test_py2to3.py)** - The Python 2 to 3 translator: division sign cases, round, print forms, syntax traps, prelude placement, uncertain-construct warnings, and the command line, all on synthetic Python 2 samples
 - **[test_remote_cli.py](./test_remote_cli.py)** - `civ4dbg exec`: exit codes against a simulated game and the real module, directory safety
 - **[test_symbol_boundaries.py](./test_symbol_boundaries.py)** - Symbol-boundary and record-precedence behaviour of `Pdb.resolve`
 - **[test_synthetic_pdb.py](./test_synthetic_pdb.py)** - Resolver tests against a hand-built PDB (covers C11 and C13 line formats)
