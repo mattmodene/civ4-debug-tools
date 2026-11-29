@@ -138,6 +138,7 @@ def test_checked_open_refuses_a_reparse_point_and_a_swapped_file(tmp_path, monke
     f = tmp_path / "f.txt"
     f.write_text("x")
     real_lstat = os.lstat
+    real_fstat = os.fstat
     monkeypatch.setattr(
         os, "lstat", lambda p, *a, **k: FakeStat(real_lstat(p, *a, **k), stat.FILE_ATTRIBUTE_REPARSE_POINT)
     )
@@ -153,6 +154,7 @@ def test_checked_open_refuses_a_reparse_point_and_a_swapped_file(tmp_path, monke
     monkeypatch.setattr(os, "fstat", lambda fd: Other())
     with pytest.raises(OSError, match="changed between"):
         remote._open_checked(str(f), os.O_RDONLY)
+    monkeypatch.setattr(os, "fstat", real_fstat)
 
 
 def test_anchor_only_path_is_refused_not_passed_unchecked(monkeypatch):
